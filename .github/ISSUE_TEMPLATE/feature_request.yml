@@ -1,30 +1,31 @@
 name: Feature request
-description: Suggest an idea for this plugin
-labels:
-  - enhancement
+description: Suggest a new feature or an improvement
+labels: ["enhancement"]
 body:
   - type: textarea
     id: problem
     attributes:
-      label: Problem
-      description: What are you trying to do, and what is missing today?
+      label: What problem would this solve?
+      description: What are you trying to do that is hard or impossible today?
     validations:
       required: true
+
   - type: textarea
-    id: proposal
+    id: solution
     attributes:
-      label: Proposal
-      description: How should it work?
+      label: How should it work?
+      description: Your idea of the feature, from a user's point of view.
     validations:
       required: true
+
   - type: textarea
     id: alternatives
     attributes:
-      label: Alternatives considered
-  - type: checkboxes
-    id: checklist
+      label: Alternatives you considered
+      description: Workarounds you already tried, or other ways this could be solved.
+
+  - type: textarea
+    id: context
     attributes:
-      label: Checklist
-      options:
-        - label: I searched the existing issues and found no duplicate.
-          required: true
+      label: Anything else?
+      description: Mockups, links to other plugins or hardware, related issues, …
