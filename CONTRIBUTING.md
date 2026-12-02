@@ -25,7 +25,8 @@ required. OctoPrint itself only has to be importable.
 ## Code style
 
 - The pre-commit hooks (isort, ruff, djlint, prettier, codespell) format and
-  check the code on every commit; CI runs the same hooks.
+  check the code on every commit; CI runs the same hooks. They also scan staged
+  changes for secrets (gitleaks) and refuse commits made directly on `main`.
 - Keep the gcode rewriting in `octoprint_swapxyz/__init__.py`.
 - Support Python 3.9 to 3.15, the range OctoPrint 1.11 and 2.x run on; no new
   runtime dependencies without a good reason.
