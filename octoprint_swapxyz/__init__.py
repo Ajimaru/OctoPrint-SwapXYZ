@@ -125,7 +125,7 @@ def __plugin_check__():
     return False
 
 
-__plugin_pythoncompat__ = ">=3.7,<4" # Python 3 only, matching OctoPrint 1.11.8+
+__plugin_pythoncompat__ = ">=3.9,<3.16"
 
 def __plugin_load__():
     global __plugin_implementation__

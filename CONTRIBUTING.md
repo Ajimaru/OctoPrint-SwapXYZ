@@ -26,8 +26,8 @@ required. OctoPrint itself only has to be importable.
 - Follow the existing style: tabs for indentation, `from __future__` imports
   where the OctoPrint plugin template uses them.
 - Keep the gcode rewriting in `octoprint_swapxyz/__init__.py`.
-- Support Python 3.7 and newer; no new runtime dependencies without a good
-  reason.
+- Support Python 3.9 to 3.15, the range OctoPrint 1.11 and 2.x run on; no new
+  runtime dependencies without a good reason.
 
 ## Translations
 

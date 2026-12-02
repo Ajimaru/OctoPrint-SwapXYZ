@@ -45,7 +45,7 @@ to the print.
 
 ## Compatibility
 
-Requires OctoPrint 1.11.8 or newer with Python 3.7 or newer.
+Requires OctoPrint 1.11.8 or newer with Python 3.9 to 3.15.
 
 This plugin rewrites jog commands through OctoPrint's
 `octoprint.comm.protocol.gcode.queuing` hook. It therefore only works for
@@ -108,5 +108,5 @@ Developed by
 [badge-last-commit]: https://img.shields.io/github/last-commit/Ajimaru/OctoPrint-SwapXYZ?style=flat-square&logo=github&logoColor=white
 [badge-license]: https://img.shields.io/github/license/Ajimaru/OctoPrint-SwapXYZ?style=flat-square&logo=gnu&logoColor=white
 [badge-octoprint]: https://img.shields.io/badge/OctoPrint-1.11.8%2B-1a9f29?style=flat-square&logo=octoprint&logoColor=white
-[badge-python]: https://img.shields.io/badge/python-3.7%2B-blue?style=flat-square&logo=python&logoColor=white
+[badge-python]: https://img.shields.io/badge/python-3.9--3.15-blue?style=flat-square&logo=python&logoColor=white
 [badge-prs]: https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square

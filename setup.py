@@ -68,8 +68,8 @@ def long_description():
 additional_setup_parameters = dict(
     long_description=long_description(),
     long_description_content_type="text/markdown",
-    # OctoPrint 1.11.8 itself requires Python 3.7 or newer
-    python_requires=">=3.7,<4",
+    # The Python versions OctoPrint 1.11 and 2.x run on
+    python_requires=">=3.9,<3.16",
     classifiers=[
         "Development Status :: 5 - Production/Stable",
         "Environment :: Plugins",
@@ -82,13 +82,13 @@ additional_setup_parameters = dict(
         "Programming Language :: Python",
         "Programming Language :: Python :: 3",
         "Programming Language :: Python :: 3 :: Only",
-        "Programming Language :: Python :: 3.7",
-        "Programming Language :: Python :: 3.8",
         "Programming Language :: Python :: 3.9",
         "Programming Language :: Python :: 3.10",
         "Programming Language :: Python :: 3.11",
         "Programming Language :: Python :: 3.12",
         "Programming Language :: Python :: 3.13",
+        "Programming Language :: Python :: 3.14",
+        "Programming Language :: Python :: 3.15",
         "Topic :: Scientific/Engineering",
     ],
 )
