@@ -2,9 +2,9 @@ import os
 
 import flask
 import jinja2
+import octoprint.plugin
 import pytest
 
-import octoprint.plugin
 import octoprint_swapxyz
 from octoprint_swapxyz import SwapXYZPlugin
 
@@ -44,9 +44,7 @@ def make_app(plugin):
         return text % kwargs if kwargs else text
 
     app.jinja_env.globals["_"] = gettext
-    app.jinja_loader = jinja2.FileSystemLoader(
-        plugin.get_template_folder()
-    )
+    app.jinja_loader = jinja2.FileSystemLoader(plugin.get_template_folder())
     return app
 
 

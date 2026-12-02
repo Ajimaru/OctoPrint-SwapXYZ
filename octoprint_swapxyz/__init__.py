@@ -1,10 +1,8 @@
-# coding=utf-8
-from __future__ import absolute_import
-
 import logging
 
 import octoprint.plugin
 from octoprint.util.version import get_octoprint_version_string, is_octoprint_compatible
+
 
 # AssetPlugin is needed even though the plugin ships no JS/CSS: OctoPrint only
 # registers the static route (endpoint "plugin.swapxyz.static") for plugins
@@ -30,15 +28,13 @@ class SwapXYZPlugin(
             swapxyz=dict(
                 displayName="SwapXYZ",
                 displayVersion=self._plugin_version,
-
                 # version check: GitHub releases
                 type="github_release",
                 user="Ajimaru",
                 repo="OctoPrint-SwapXYZ",
                 current=self._plugin_version,
-
                 # update method: pip
-                pip="https://github.com/Ajimaru/OctoPrint-SwapXYZ/archive/{target_version}.zip"
+                pip="https://github.com/Ajimaru/OctoPrint-SwapXYZ/archive/{target_version}.zip",
             )
         )
 
@@ -49,7 +45,7 @@ class SwapXYZPlugin(
                 Y=False,
                 Z=False,
             ),
-            swap=True
+            swap=True,
         )
 
     def get_template_configs(self):
@@ -62,11 +58,22 @@ class SwapXYZPlugin(
         # autoescaping is safe. Required as of OctoPrint 2.1.0.
         return True
 
-    def rewrite_jog(self, comm_instance, phase, cmd, cmd_type, gcode, subcode=None, tags=None, *args, **kwargs):
+    def rewrite_jog(
+        self,
+        comm_instance,
+        phase,
+        cmd,
+        cmd_type,
+        gcode,
+        subcode=None,
+        tags=None,
+        *args,
+        **kwargs,
+    ):
         """
-		Replace X with Y or Y with X in gcode initiated by jog commands, and
-		reverse the direction of any axis configured for it.
-		"""
+        Replace X with Y or Y with X in gcode initiated by jog commands, and
+        reverse the direction of any axis configured for it.
+        """
         if "trigger:printer.jog" not in (tags or ()):
             # Ignore normal gcode commands, only affect control buttons
             return
@@ -90,12 +97,12 @@ class SwapXYZPlugin(
             if "Z" in cmd:
                 cmd = self.reverse_axis(cmd, "Z")
 
-        return cmd,
+        return (cmd,)
 
     def reverse_axis(self, cmd, axis):
         """
-		Flip the sign of the given axis in cmd, if it is configured for reversal.
-		"""
+        Flip the sign of the given axis in cmd, if it is configured for reversal.
+        """
         if not self._settings.get_boolean(["reverse", axis]):
             return cmd
 
@@ -107,6 +114,7 @@ class SwapXYZPlugin(
             cmd = cmd.replace(axis, negative)
 
         return cmd
+
 
 # Minimum OctoPrint, checked here instead of a pip requirement, which could
 # upgrade the host's OctoPrint.
@@ -126,6 +134,7 @@ def __plugin_check__():
 
 
 __plugin_pythoncompat__ = ">=3.9,<3.16"
+
 
 def __plugin_load__():
     global __plugin_implementation__
