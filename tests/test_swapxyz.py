@@ -29,9 +29,7 @@ JOG_TAGS = {"trigger:printer.jog", "source:api"}
 
 
 def jog(plugin, cmd, tags=JOG_TAGS):
-    return plugin.rewrite_jog(
-        None, "queuing", cmd, None, cmd.split()[0], tags=tags
-    )
+    return plugin.rewrite_jog(None, "queuing", cmd, None, cmd.split()[0], tags=tags)
 
 
 @pytest.mark.parametrize(
