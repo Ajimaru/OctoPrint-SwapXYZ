@@ -23,7 +23,7 @@ tags:
 compatibility:
   octoprint:
     - 1.11.8
-  python: ">=3.7,<4"
+  python: ">=3.9,<3.16"
   os:
     - linux
     - macos
