@@ -33,6 +33,16 @@ class SwapXYZPlugin(
                 user="Ajimaru",
                 repo="OctoPrint-SwapXYZ",
                 current=self._plugin_version,
+                # Pre-releases are offered only on the pre-release channel; its key must
+                # differ from the stable branch, or OctoPrint treats the channel as stable.
+                stable_branch=dict(name="Stable", branch="main", commitish=["main"]),
+                prerelease_branches=[
+                    dict(
+                        name="Pre-release",
+                        branch="prerelease",
+                        commitish=["main", "dev"],
+                    )
+                ],
                 # update method: pip
                 pip="https://github.com/Ajimaru/OctoPrint-SwapXYZ/archive/{target_version}.zip",
             )
