@@ -1,7 +1,10 @@
 # coding=utf-8
 from __future__ import absolute_import
 
+import logging
+
 import octoprint.plugin
+from octoprint.util.version import get_octoprint_version_string, is_octoprint_compatible
 
 # AssetPlugin is needed even though the plugin ships no JS/CSS: OctoPrint only
 # registers the static route (endpoint "plugin.swapxyz.static") for plugins
@@ -104,6 +107,23 @@ class SwapXYZPlugin(
             cmd = cmd.replace(axis, negative)
 
         return cmd
+
+# Minimum OctoPrint, checked here instead of a pip requirement, which could
+# upgrade the host's OctoPrint.
+OCTOPRINT_COMPAT = ">=1.11.8"
+
+
+def __plugin_check__():
+    if is_octoprint_compatible(OCTOPRINT_COMPAT):
+        return True
+    logging.getLogger("octoprint.plugins.swapxyz").error(
+        "SwapXYZ requires OctoPrint %s, but this is OctoPrint %s. "
+        "The plugin will not be loaded. Please update OctoPrint.",
+        OCTOPRINT_COMPAT,
+        get_octoprint_version_string(),
+    )
+    return False
+
 
 __plugin_pythoncompat__ = ">=3.7,<4" # Python 3 only, matching OctoPrint 1.11.8+
 

@@ -33,7 +33,9 @@ plugin_url = "https://github.com/Ajimaru/OctoPrint-SwapXYZ"
 plugin_license = "GPLv3"
 
 # Any additional requirements besides OctoPrint should be listed here
-plugin_requires = ["OctoPrint>=1.11.8"]
+# No OctoPrint version here: pip could upgrade the host's OctoPrint. The
+# minimum version is checked by __plugin_check__ instead.
+plugin_requires = []
 
 ### --------------------------------------------------------------------------------------------------------------------
 ### More advanced options that you usually shouldn't have to touch follow after this point
