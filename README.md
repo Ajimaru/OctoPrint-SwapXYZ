@@ -23,13 +23,20 @@
 
 An OctoPrint plugin to swap the X and Y axes used by the jog controls, and to reverse the direction of the X, Y or Z axis.
 
-## Setup
+## Installation
 
-Install via OctoPrint's plugin manager using this URL:
+In OctoPrint, open **Settings → Plugin Manager → Get More…**, paste this URL
+under **… from URL**, click **Install** and restart OctoPrint:
 
-```url
-https://github.com/Ajimaru/OctoPrint-SwapXYZ/releases/latest/download/SwapXYZ-latest.zip
+```text
+https://github.com/Ajimaru/OctoPrint-SwapXYZ/releases/latest/download/OctoPrint-SwapXYZ-latest.zip
 ```
+
+The link always installs the newest stable release; updates then arrive through
+OctoPrint's Software Update. Pre-releases and older versions are on the
+[releases page](https://github.com/Ajimaru/OctoPrint-SwapXYZ/releases).
+
+## Setup
 
 This plugin is a fork of [SwapXY](https://plugins.octoprint.org/plugins/swapxy/) by Wolfram Manufacturing.
 
@@ -79,8 +86,6 @@ plugins:
 ```
 
 ## Advanced
-
-Archive URL: https://github.com/Ajimaru/OctoPrint-SwapXYZ/archive/refs/heads/main.zip
 
 Upstream project: https://gitlab.com/wolframmfg/octoprint-swapxy
 
