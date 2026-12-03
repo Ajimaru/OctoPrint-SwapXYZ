@@ -98,7 +98,9 @@ python -m pip install --no-build-isolation -e .
 python -m pytest
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for details.
+## Code of Conduct
+
+This project follows the [Contributor Covenant](CODE_OF_CONDUCT.md).
 
 ---
 
