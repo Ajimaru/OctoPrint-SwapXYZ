@@ -1,27 +1,61 @@
 <!-- markdownlint-disable MD033 MD041 -->
 <p align="center">
-  <img
-    src="https://github.com/Ajimaru/OctoPrint-SwapXYZ/raw/main/assets/img/swapxyz.svg"
-    alt="SwapXYZ Logo"
-    width="64"
-    height="64"
-  />
+  <img src="assets/img/swapxyz.svg" alt="OctoPrint‑SwapXYZ icon" width="96" />
 </p>
-<h1 align="center">SwapXYZ</h1>
+<h1 align="center">OctoPrint‑SwapXYZ</h1>
 <!-- markdownlint-enable MD033 MD041 -->
 
-[![Latest release][badge-release]](https://github.com/Ajimaru/OctoPrint-SwapXYZ/releases/latest)
-[![Downloads][badge-downloads]](https://github.com/Ajimaru/OctoPrint-SwapXYZ/releases)
-[![CI][badge-ci]](https://github.com/Ajimaru/OctoPrint-SwapXYZ/actions/workflows/ci.yml?query=branch%3Amain)
-[![CodeQL][badge-codeql]](https://github.com/Ajimaru/OctoPrint-SwapXYZ/actions/workflows/codeql.yml?query=branch%3Amain)
-[![Last commit][badge-last-commit]](https://github.com/Ajimaru/OctoPrint-SwapXYZ/commits/main)
-[![License][badge-license]](https://github.com/Ajimaru/OctoPrint-SwapXYZ/blob/main/LICENSE)
+[![License](https://img.shields.io/github/license/Ajimaru/OctoPrint-SwapXYZ?style=flat-square&logo=gnu&logoColor=white)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.9--3.15-blue?style=flat-square&logo=python&logoColor=white)](https://www.python.org)
+[![OctoPrint](https://img.shields.io/badge/OctoPrint-1.11.8%2B-blue?style=flat-square&logo=octoprint&logoColor=white)](https://octoprint.org)
+[![Release](https://img.shields.io/github/v/release/Ajimaru/OctoPrint-SwapXYZ?sort=semver&style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-SwapXYZ/releases/latest)
+[![Pre-release](https://img.shields.io/github/v/release/Ajimaru/OctoPrint-SwapXYZ?include_prereleases&sort=semver&label=pre-release&style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-SwapXYZ/releases)
+[![Downloads](https://img.shields.io/github/downloads/Ajimaru/OctoPrint-SwapXYZ/total?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-SwapXYZ/releases)
+[![Made with Love](https://img.shields.io/badge/made_with-%E2%9D%A4%EF%B8%8F-ff69b4?style=flat-square)](https://github.com/Ajimaru/OctoPrint-SwapXYZ)
 
-[![OctoPrint][badge-octoprint]](https://octoprint.org)
-[![Python][badge-python]](https://python.org)
-[![PRs welcome][badge-prs]](https://github.com/Ajimaru/OctoPrint-SwapXYZ/pulls)
+**Swaps the X and Y jog buttons and reverses the direction of any axis in OctoPrint.**\
+**Only jog commands are changed; prints and terminal commands stay untouched.**
 
-An OctoPrint plugin to swap the X and Y axes used by the jog controls, and to reverse the direction of the X, Y or Z axis.
+<!-- markdownlint-disable MD033 -->
+<p align="center">
+  <img src="assets/img/settings.png" width="640" alt="SwapXYZ settings">
+  <br>
+  <em>Settings – swap X and Y, reverse X, Y or Z</em>
+</p>
+
+<!-- markdownlint-enable MD033 -->
+
+## Highlights
+
+- 🔀 **Swap X and Y** – the X jog buttons drive Y and the other way round
+- ↕️ **Reverse any axis** – flip X, Y or Z, e.g. for printers whose bed moves on Z
+- 🎯 **Jog buttons only** – print files, terminal and other plugins are never changed
+- 🧩 **No setup** – two checkboxes, effective on the next jog after saving
+
+## Compatibility
+
+Swap and reverse work wherever OctoPrint itself sends the jog G-code, and both act the same:
+
+| Connection | OctoPrint 1.11.8+ | OctoPrint 2.x |
+| --- | :---: | :---: |
+| Serial / USB: Marlin (Prusa included), RepRapFirmware, … | ✅ | ✅ |
+| Klipper through its virtual serial port (`/tmp/printer`) | ✅ | ✅ |
+| Klipper through the Moonraker Connector | – | ❌ |
+| Bambu Lab through the Bambu Connector | – | ❌ |
+
+The OctoPrint 2.0 connectors send G-code straight to the printer, so the settings have no
+effect there. Details in the [User Guide](https://github.com/Ajimaru/OctoPrint-SwapXYZ/wiki/User-Guide#where-it-works).
+
+## About this fork
+
+Forked from [SwapXY](https://gitlab.com/wolframmfg/octoprint-swapxy) by **Wolfram Manufacturing**.
+
+> [!NOTE]
+> I maintain this fork for my own printer setup with the help of
+> AI, and if it helps others, even better. I have tested my changes to the best of my
+> knowledge and ability; every change runs through an automated test suite, CI and security scanning
+> (CodeQL, secret scanning). Disclosed here per the OctoPrint plugin guidelines. Issues
+> and discussions are welcome.
 
 ## Installation
 
@@ -36,84 +70,81 @@ The link always installs the newest stable release; updates then arrive through
 OctoPrint's Software Update. Pre-releases and older versions are on the
 [releases page](https://github.com/Ajimaru/OctoPrint-SwapXYZ/releases).
 
-## Setup
+## Documentation
 
-This plugin is a fork of [SwapXY](https://plugins.octoprint.org/plugins/swapxy/) by Wolfram Manufacturing.
+Configuration, usage and development notes live in the **[wiki](https://github.com/Ajimaru/OctoPrint-SwapXYZ/wiki)**:
 
-As long as the plugin is enabled, the jog buttons for X and Y will
-drive the other axis instead.
-
-To drive one or both of these axes in the opposite direction (negative/positive), enable the reverse option for that axis.
-
-The Z axis is never swapped, since it has no partner axis to swap with, but it
-can be reversed. This is useful on printers where the bed moves on Z instead of
-the print head, so that the Z buttons in OctoPrint match what you see happening
-to the print.
-
-## Compatibility
-
-Requires OctoPrint 1.11.8 or newer with Python 3.9 to 3.15.
-
-This plugin rewrites jog commands through OctoPrint's
-`octoprint.comm.protocol.gcode.queuing` hook. It therefore only works for
-printers whose commands pass through that hook.
-
-| Connection | Works | Notes |
-| --- | --- | --- |
-| Serial / USB (Marlin, RepRapFirmware, …) | yes | the classic gcode path, via the bundled Serial Connector |
-| Moonraker Connector (Klipper) | no | sends gcode straight to Moonraker, bypassing the hook |
-| Bambu Connector | no | sends gcode straight to the printer's API, bypassing the hook |
-
-The connector plugins introduced in OctoPrint 2.0 build their own gcode and
-hand it to the printer directly, without dispatching OctoPrint's gcode hooks.
-Swapping and reversing have no effect there, and the settings are simply
-ignored. This affects any plugin that rewrites gcode via those hooks, not just
-this one.
-
-## Config
-
-These options can also be changed from the web UI settings window.
-
-Default config:
-
-```yaml
-plugins:
-    swapxyz:
-        reverse:
-            X: false
-            Y: false
-            Z: false
-```
-
-## Advanced
-
-Upstream project: https://gitlab.com/wolframmfg/octoprint-swapxy
-
-## Development
-
-```bash
-python -m pip install "OctoPrint==1.11.8"
-python -m pip install -r requirements-dev.txt
-python -m pip install --no-build-isolation -e .
-python -m pytest
-```
+- [Configuration](https://github.com/Ajimaru/OctoPrint-SwapXYZ/wiki/Configuration) – the swap and reverse options
+- [User Guide](https://github.com/Ajimaru/OctoPrint-SwapXYZ/wiki/User-Guide) – what happens to a jog command and which connections are supported
+- [Development Guide](https://github.com/Ajimaru/OctoPrint-SwapXYZ/wiki/Development-Guide) – setup, architecture and code reference
 
 ## Code of Conduct
 
 This project follows the [Contributor Covenant](CODE_OF_CONDUCT.md).
 
+## License
+
+GPL-3.0, like the original project – see [LICENSE](LICENSE).
+
+## Support
+
+- 🐛 [Issues](https://github.com/Ajimaru/OctoPrint-SwapXYZ/issues) – bug reports and feature requests
+- 💬 [Discussions](https://github.com/Ajimaru/OctoPrint-SwapXYZ/discussions) – questions, ideas and show-and-tell
+
+## 100% Badge Coverage
+
+Every status and quality badge of this project, grouped by topic.
+
+<!-- markdownlint-disable MD033 -->
+<details>
+<summary>Show all badges</summary>
+
+### 🏗️ Build & Test
+
+[![CI](https://img.shields.io/github/actions/workflow/status/Ajimaru/OctoPrint-SwapXYZ/ci.yml?branch=main&style=flat-square&label=CI&logo=githubactions&logoColor=white)](https://github.com/Ajimaru/OctoPrint-SwapXYZ/actions/workflows/ci.yml?query=branch%3Amain)
+[![CodeQL](https://img.shields.io/github/actions/workflow/status/Ajimaru/OctoPrint-SwapXYZ/codeql.yml?branch=main&style=flat-square&label=CodeQL&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-SwapXYZ/actions/workflows/codeql.yml?query=branch%3Amain)
+[![Release](https://img.shields.io/github/actions/workflow/status/Ajimaru/OctoPrint-SwapXYZ/release.yaml?style=flat-square&label=release&logo=githubactions&logoColor=white)](https://github.com/Ajimaru/OctoPrint-SwapXYZ/actions/workflows/release.yaml)
+[![Wiki sync](https://img.shields.io/github/actions/workflow/status/Ajimaru/OctoPrint-SwapXYZ/wiki-sync.yml?branch=main&style=flat-square&label=wiki&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-SwapXYZ/actions/workflows/wiki-sync.yml?query=branch%3Amain)
+
+### 🧪 Code Quality
+
+[![Code style: Ruff](https://img.shields.io/badge/code%20style-ruff-261230?style=flat-square&logo=ruff&logoColor=D7FF64)](https://github.com/astral-sh/ruff)
+[![Imports: isort](https://img.shields.io/badge/%20imports-isort-%231674b1?style=flat-square&labelColor=ef8336&logo=python&logoColor=white)](https://pycqa.github.io/isort/)
+[![Code style: prettier](https://img.shields.io/badge/code_style-prettier-ff69b4?style=flat-square&logo=prettier&logoColor=white)](https://github.com/prettier/prettier)
+[![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?style=flat-square&logo=pre-commit&logoColor=white)](https://pre-commit.com/)
+[![Codacy](https://img.shields.io/badge/code%20quality-not%20set%20up-lightgrey?style=flat-square&logo=codacy&logoColor=white)](https://app.codacy.com/gh/Ajimaru/OctoPrint-SwapXYZ/dashboard)
+[![Coverage](https://img.shields.io/codecov/c/github/Ajimaru/OctoPrint-SwapXYZ?style=flat-square&logo=codecov&logoColor=white)](https://codecov.io/gh/Ajimaru/OctoPrint-SwapXYZ)
+
+### 🔄 Release
+
+[![Versioning: PEP 440](https://img.shields.io/badge/versioning-PEP%20440-blue?style=flat-square&logo=python&logoColor=white)](https://peps.python.org/pep-0440/)
+[![Release date](https://img.shields.io/github/release-date/Ajimaru/OctoPrint-SwapXYZ?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-SwapXYZ/releases)
+[![Maintenance](https://img.shields.io/maintenance/yes/2026?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-SwapXYZ/graphs/commit-activity)
+
+### 📊 Activity
+
+[![Open issues](https://img.shields.io/github/issues/Ajimaru/OctoPrint-SwapXYZ?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-SwapXYZ/issues?q=is%3Aissue%20state%3Aopen)
+[![Closed issues](https://img.shields.io/github/issues-closed-raw/Ajimaru/OctoPrint-SwapXYZ?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-SwapXYZ/issues?q=is%3Aissue%20state%3Aclosed)
+[![Open PRs](https://img.shields.io/github/issues-pr/Ajimaru/OctoPrint-SwapXYZ?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-SwapXYZ/pulls?q=is%3Apr%20is%3Aopen)
+[![Closed PRs](https://img.shields.io/github/issues-pr-closed/Ajimaru/OctoPrint-SwapXYZ?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-SwapXYZ/pulls?q=is%3Apr%20is%3Aclosed)
+[![Last commit](https://img.shields.io/github/last-commit/Ajimaru/OctoPrint-SwapXYZ/main?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-SwapXYZ/commits/main)
+[![Commit activity](https://img.shields.io/github/commit-activity/y/Ajimaru/OctoPrint-SwapXYZ?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-SwapXYZ/graphs/commit-activity)
+[![Contributors](https://img.shields.io/github/contributors/Ajimaru/OctoPrint-SwapXYZ?style=flat-square&logo=github&logoColor=white)](https://github.com/Ajimaru/OctoPrint-SwapXYZ/graphs/contributors)
+
+### 🧾 Metadata
+
+![Code size](https://img.shields.io/github/languages/code-size/Ajimaru/OctoPrint-SwapXYZ?style=flat-square&logo=github&logoColor=white)
+[![Security policy](https://img.shields.io/badge/security-policy-blue?style=flat-square&logo=github&logoColor=white)](SECURITY.md)
+![Languages](https://img.shields.io/github/languages/count/Ajimaru/OctoPrint-SwapXYZ?style=flat-square&logo=github&logoColor=white)
+![Top language](https://img.shields.io/github/languages/top/Ajimaru/OctoPrint-SwapXYZ?style=flat-square&logo=github&logoColor=white)
+
+</details>
+<!-- markdownlint-enable MD033 -->
+
 ---
 
-Developed by
+![Stars](https://img.shields.io/github/stars/Ajimaru/OctoPrint-SwapXYZ?style=social&logo=github)
+![Forks](https://img.shields.io/github/forks/Ajimaru/OctoPrint-SwapXYZ?style=social&logo=github)
+![Watchers](https://img.shields.io/github/watchers/Ajimaru/OctoPrint-SwapXYZ?style=social&logo=github)
 
-[![Wolfram Manufacturing](https://github.com/Ajimaru/OctoPrint-SwapXYZ/raw/main/wolframmfg.png)](https://wolframmfg.com/)
-
-[badge-release]: https://img.shields.io/github/v/release/Ajimaru/OctoPrint-SwapXYZ?sort=semver&style=flat-square&logo=github&logoColor=white
-[badge-downloads]: https://img.shields.io/github/downloads/Ajimaru/OctoPrint-SwapXYZ/total?style=flat-square&logo=github&logoColor=white&label=downloads
-[badge-ci]: https://img.shields.io/github/actions/workflow/status/Ajimaru/OctoPrint-SwapXYZ/ci.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=CI
-[badge-codeql]: https://img.shields.io/github/actions/workflow/status/Ajimaru/OctoPrint-SwapXYZ/codeql.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=CodeQL
-[badge-last-commit]: https://img.shields.io/github/last-commit/Ajimaru/OctoPrint-SwapXYZ?style=flat-square&logo=github&logoColor=white
-[badge-license]: https://img.shields.io/github/license/Ajimaru/OctoPrint-SwapXYZ?style=flat-square&logo=gnu&logoColor=white
-[badge-octoprint]: https://img.shields.io/badge/OctoPrint-1.11.8%2B-1a9f29?style=flat-square&logo=octoprint&logoColor=white
-[badge-python]: https://img.shields.io/badge/python-3.9--3.15-blue?style=flat-square&logo=python&logoColor=white
-[badge-prs]: https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square
+**Like this plugin?** ⭐ Star the repo and share it with the OctoPrint community!
