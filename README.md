@@ -34,17 +34,18 @@
 
 ## Compatibility
 
-Swap and reverse work wherever OctoPrint itself sends the jog G-code, and both act the same:
+Swap and reverse act on the jog itself, before the connection builds its G-code, so they work
+with every connection type:
 
 | Connection | OctoPrint 1.11.8+ | OctoPrint 2.x |
 | --- | :---: | :---: |
 | Serial / USB: Marlin (Prusa included), RepRapFirmware, … | ✅ | ✅ |
 | Klipper through its virtual serial port (`/tmp/printer`) | ✅ | ✅ |
-| Klipper through the Moonraker Connector | – | ❌ |
-| Bambu Lab through the Bambu Connector | – | ❌ |
+| Klipper through the Moonraker Connector | – | ✅ |
+| Bambu Lab through the Bambu Connector | – | ✅ |
+| Any other OctoPrint 2.0 connector | – | ✅ |
 
-The OctoPrint 2.0 connectors send G-code straight to the printer, so the settings have no
-effect there. Details in the [User Guide](https://github.com/Ajimaru/OctoPrint-SwapXYZ/wiki/User-Guide#where-it-works).
+Details in the [User Guide](https://github.com/Ajimaru/OctoPrint-SwapXYZ/wiki/User-Guide#where-it-works).
 
 ## About this fork
 

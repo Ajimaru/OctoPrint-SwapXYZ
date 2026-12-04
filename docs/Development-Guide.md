@@ -24,30 +24,36 @@ CI runs the tests on OctoPrint 1.x and 2.x with every supported Python version (
 
 | Path                                            | Responsibility                                                     |
 | ----------------------------------------------- | ------------------------------------------------------------------ |
-| `octoprint_swapxyz/__init__.py`                 | The whole plugin: settings, the jog rewrite hook, version check.   |
+| `octoprint_swapxyz/__init__.py`                 | The whole plugin: settings, the jog wrapper, version check.        |
 | `octoprint_swapxyz/templates/swapxyz_settings.jinja2` | Settings dialog, bound to the core settings view model.      |
 | `octoprint_swapxyz/static/img/swapxyz.svg`      | Icon shown in the settings dialog.                                 |
-| `tests/`                                        | pytest suite: rewrite logic, version check, templates.            |
+| `tests/`                                        | pytest suite: jog transform and wrapper, version check, templates. |
 | `translations/`                                 | Babel template (see `translations/README.txt`).                    |
 
 ## Architecture
 
 ```mermaid
 sequenceDiagram
-    participant UI as Control tab
-    participant OP as OctoPrint
-    participant P as SwapXYZ (queuing hook)
-    participant PR as Printer
-    UI->>OP: jog y=10
-    OP->>P: G91 / G1 Y10 (tags: trigger:printer.jog)
+    participant UI as Control tab / API
+    participant P as SwapXYZ (wrapped printer.jog)
+    participant OP as OctoPrint printer
+    participant C as Connection (serial, Moonraker, Bambu, ...)
+    UI->>P: jog {y: 10}
     P->>P: swap axis, flip sign if reversed
-    P-->>OP: (G1 X10,)
-    OP->>PR: G1 X10
+    P->>OP: jog {x: 10}
+    OP->>C: jog {x: 10}
+    C->>C: builds its own G-code, e.g. G91 / G0 X10
 ```
 
-- `rewrite_jog` is registered for `octoprint.comm.protocol.gcode.queuing`. It returns early
-  for every command without the `trigger:printer.jog` tag, so only jog buttons are changed.
-- `reverse_axis` flips the sign of one axis when `reverse.<axis>` is set.
+- `on_startup` calls `wrap_printer_jog`, which replaces `jog` on the injected printer
+  instance with a wrapper (once). Every caller of `printer.jog` goes through it: the jog
+  buttons via the REST API, API clients and other plugins.
+- `transform_jog` maps the `{axis: distance}` dict: X and Y are swapped when `swap` is on,
+  and the distance of a reversed axis (`reverse.<axis>`, after swapping) is negated for
+  relative jogs. It reads the settings on every call, so changes apply to the next jog.
+- The connection builds the G-code afterwards. This is why the plugin works with the OctoPrint
+  2.0 connectors as well: they send their G-code straight to the printer and never run
+  OctoPrint's G-code hooks, which earlier versions of the plugin relied on.
 - The class implements `AssetPlugin` although it ships no JS or CSS: OctoPrint only
   registers the static route the settings icon needs for asset plugins.
 - `__plugin_check__` refuses to load on OctoPrint older than 1.11.8. The minimum is checked
