@@ -9,13 +9,14 @@ from octoprint.util.version import get_octoprint_version_string, is_octoprint_co
 # implementing it. Without it the settings icon's url_for() raised a BuildError
 # and the whole settings pane was replaced by an error (0.4.1).
 class SwapXYZPlugin(
+    octoprint.plugin.StartupPlugin,
     octoprint.plugin.SettingsPlugin,
     octoprint.plugin.AssetPlugin,
     octoprint.plugin.TemplatePlugin,
 ):
     config_version_key = "0.3.0"
 
-    other = dict(X="Y", Y="X")
+    other = {"x": "y", "y": "x"}
 
     def on_plugin_enabled(self):
         pass
@@ -68,62 +69,49 @@ class SwapXYZPlugin(
         # autoescaping is safe. Required as of OctoPrint 2.1.0.
         return True
 
-    def rewrite_jog(
-        self,
-        comm_instance,
-        phase,
-        cmd,
-        cmd_type,
-        gcode,
-        subcode=None,
-        tags=None,
-        *args,
-        **kwargs,
-    ):
+    def on_startup(self, host, port):
+        self.wrap_printer_jog()
+
+    def wrap_printer_jog(self):
+        """Route every jog through transform_jog.
+
+        Wrapping the printer's jog instead of rewriting G-code makes swap and reverse work
+        for every connection (serial, Moonraker, Bambu, ...) and every client that jogs.
         """
-        Replace X with Y or Y with X in gcode initiated by jog commands, and
-        reverse the direction of any axis configured for it.
-        """
-        if "trigger:printer.jog" not in (tags or ()):
-            # Ignore normal gcode commands, only affect control buttons
+        original = self._printer.jog
+        if getattr(original, "swapxyz_wrapped", False):
             return
 
-        for axis in ["X", "Y"]:
-            if axis in cmd:
-                if self._settings.get_boolean(["swap"]):
-                    # Swap to other axis
-                    new_axis = self.other[axis]
-                    cmd = cmd.replace(axis, new_axis)
-                else:
-                    # Do not swap
-                    new_axis = axis
+        def jog(axes, *args, **kwargs):
+            if isinstance(axes, dict):
+                relative = args[0] if args else kwargs.get("relative", True)
+                axes = self.transform_jog(axes, relative=relative)
+            return original(axes, *args, **kwargs)
 
-                cmd = self.reverse_axis(cmd, new_axis)
+        jog.swapxyz_wrapped = True
+        self._printer.jog = jog
 
-                # Don't switch it back by iterating again
-                break
-        else:
-            # Z is never swapped, it has no partner axis, so only reverse it
-            if "Z" in cmd:
-                cmd = self.reverse_axis(cmd, "Z")
-
-        return (cmd,)
-
-    def reverse_axis(self, cmd, axis):
+    def transform_jog(self, axes, relative=True):
         """
-        Flip the sign of the given axis in cmd, if it is configured for reversal.
+        Return the jog's {axis: distance} with X and Y swapped and reversed axes flipped.
+
+        Reversing follows the axis that moves after swapping and applies to relative jogs
+        only; an absolute target position keeps its sign. Z is never swapped.
         """
-        if not self._settings.get_boolean(["reverse", axis]):
-            return cmd
-
-        negative = axis + "-"
-
-        if negative in cmd:
-            cmd = cmd.replace(negative, axis)
-        elif axis in cmd:
-            cmd = cmd.replace(axis, negative)
-
-        return cmd
+        swap = self._settings.get_boolean(["swap"])
+        result = {}
+        for axis, distance in axes.items():
+            target = axis.lower()
+            if swap and target in self.other:
+                target = self.other[target]
+            if (
+                relative
+                and isinstance(distance, (int, float))
+                and self._settings.get_boolean(["reverse", target.upper()])
+            ):
+                distance = -distance
+            result[target] = distance
+        return result
 
 
 # Minimum OctoPrint, checked here instead of a pip requirement, which could
@@ -153,5 +141,4 @@ def __plugin_load__():
     global __plugin_hooks__
     __plugin_hooks__ = {
         "octoprint.plugin.softwareupdate.check_config": __plugin_implementation__.get_update_information,
-        "octoprint.comm.protocol.gcode.queuing": __plugin_implementation__.rewrite_jog,
     }

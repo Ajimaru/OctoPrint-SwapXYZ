@@ -1,30 +1,34 @@
 # User Guide
 
-SwapXYZ changes what OctoPrint's jog buttons on the **Control** tab send to the printer: it
-can swap the X and Y axes and reverse the direction of X, Y or Z. Nothing else is touched;
-G-code from files, the terminal and other plugins goes to the printer unchanged. Settings are
-described on the [Configuration](Configuration.md) page.
+SwapXYZ changes the jog moves OctoPrint sends to the printer, from the buttons on the
+**Control** tab as well as from the API: it can swap the X and Y axes and reverse the
+direction of X, Y or Z. Nothing else is touched; G-code from files, the terminal and other
+plugins goes to the printer unchanged. Settings are described on the
+[Configuration](Configuration.md) page.
 
 ## How it works
 
 ```mermaid
 flowchart LR
-    jog["Jog button<br/>Y +10"] --> hook["G-code queuing hook<br/>(tag trigger:printer.jog)"]
-    other["Print files, terminal,<br/>other plugins"] --> hook
-    hook -- "not a jog command" --> printer["Printer"]
-    hook -- "jog command" --> swap{"Swap on?"}
-    swap -- "yes" --> sw["Y becomes X<br/>G91 G1 X10"]
+    jog["Jog<br/>Control tab, API, other plugins"] --> wrap["SwapXYZ<br/>wraps OctoPrint's jog"]
+    wrap --> swap{"Swap on?"}
+    swap -- "yes" --> sw["y becomes x<br/>{x: 10}"]
     swap -- "no" --> rev
-    sw --> rev{"Reverse that axis?"}
-    rev -- "yes" --> neg["Flip the sign<br/>G91 G1 X-10"]
-    rev -- "no" --> printer
-    neg --> printer
+    sw --> rev{"Reverse that axis?<br/>(relative jogs)"}
+    rev -- "yes" --> neg["Flip the sign<br/>{x: -10}"]
+    rev -- "no" --> conn
+    neg --> conn["Connection<br/>serial, Moonraker, Bambu, ..."]
+    other["Print files, terminal,<br/>other G-code"] --> conn
 ```
 
-1. OctoPrint tags every command created by a jog button with `trigger:printer.jog`.
-2. SwapXYZ rewrites only those commands: if swapping is on, X becomes Y and Y becomes X.
-3. If the resulting axis is set to be reversed, the sign of its distance is flipped.
+1. SwapXYZ wraps OctoPrint's jog command when OctoPrint starts, before any connection gets it.
+2. If swapping is on, X becomes Y and Y becomes X.
+3. If the resulting axis is set to be reversed, the sign of its distance is flipped. Absolute
+   jogs (a target position, API only) are swapped but keep their sign.
 4. Z is never swapped, only reversed when that is enabled.
+
+The connection then turns the jog into G-code as usual, so the result is the same with every
+connector.
 
 ## Typical setups
 
@@ -36,24 +40,20 @@ flowchart LR
 
 ## Where it works
 
-SwapXYZ uses OctoPrint's `octoprint.comm.protocol.gcode.queuing` hook, so it only affects
-printers whose commands pass through that hook.
+Swap and reverse act on the jog itself, before the connection builds its G-code, so they work
+with every connection type:
 
-| Connection | OctoPrint 1.11.8+ | OctoPrint 2.x | Why |
-| --- | :---: | :---: | --- |
-| Serial / USB: Marlin (Prusa included), RepRapFirmware, … | ✅ | ✅ | Jog G-code goes through the serial path and the hook. |
-| Klipper through its virtual serial port (`/tmp/printer`) | ✅ | ✅ | Same serial path. |
-| Klipper through the Moonraker Connector | – | ❌ | Sends G-code straight to Moonraker, bypassing the hook. |
-| Bambu Lab through the Bambu Connector | – | ❌ | Sends G-code straight to the printer's API, bypassing the hook. |
+| Connection | OctoPrint 1.11.8+ | OctoPrint 2.x |
+| --- | :---: | :---: |
+| Serial / USB: Marlin (Prusa included), RepRapFirmware, … | ✅ | ✅ |
+| Klipper through its virtual serial port (`/tmp/printer`) | ✅ | ✅ |
+| Klipper through the Moonraker Connector | – | ✅ |
+| Bambu Lab through the Bambu Connector | – | ✅ |
+| Any other OctoPrint 2.0 connector | – | ✅ |
 
 Prusa printers connect over USB like any other Marlin printer; OctoPrint 2.0 has no PrusaLink
 or Prusa Connect connector. Swap X/Y, Reverse X, Reverse Y and Reverse Z all use the same
 path, so each row applies to all four.
-
-The connector plugins introduced in OctoPrint 2.0 build their own G-code and hand it to the
-printer directly, without dispatching OctoPrint's G-code hooks. Swapping and reversing have
-no effect there and the settings are simply ignored. This affects every plugin that rewrites
-G-code through those hooks.
 
 ## Requirements
 
