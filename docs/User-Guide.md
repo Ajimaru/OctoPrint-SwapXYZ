@@ -6,6 +6,8 @@ direction of X, Y or Z. Nothing else is touched; G-code from files, the terminal
 plugins goes to the printer unchanged. Settings are described on the
 [Configuration](Configuration.md) page.
 
+The interface follows OctoPrint's language setting; English and German are included.
+
 ## How it works
 
 ```mermaid
