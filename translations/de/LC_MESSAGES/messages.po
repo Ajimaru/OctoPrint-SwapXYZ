@@ -1,0 +1,74 @@
+# German translations for OctoPrint-SwapXYZ.
+# Copyright (C) 2026 The OctoPrint Project
+# This file is distributed under the same license as the OctoPrint-SwapXYZ
+# project.
+# Ajimaru, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OctoPrint-SwapXYZ 0.4.2\n"
+"Report-Msgid-Bugs-To: i18n@octoprint.org\n"
+"POT-Creation-Date: 2026-12-05 08:48+0100\n"
+"PO-Revision-Date: 2026-12-04 16:08+0100\n"
+"Last-Translator: Ajimaru\n"
+"Language: de\n"
+"Language-Team: German\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: octoprint_swapxyz/templates/swapxyz_settings.jinja2:12
+msgid "Swap"
+msgstr "Tauschen"
+
+#: octoprint_swapxyz/templates/swapxyz_settings.jinja2:13
+msgid "Uncheck the box below to disable this plugin's core functionality."
+msgstr ""
+"Entferne den Haken unten, um die Hauptfunktion dieses Plugins "
+"abzuschalten."
+
+#: octoprint_swapxyz/templates/swapxyz_settings.jinja2:17
+msgid "Swap X and Y movements"
+msgstr "X- und Y-Bewegungen tauschen"
+
+#: octoprint_swapxyz/templates/swapxyz_settings.jinja2:21
+msgid "Reverse"
+msgstr "Umkehren"
+
+#: octoprint_swapxyz/templates/swapxyz_settings.jinja2:22
+msgid "Check the boxes below to reverse movement of an axis."
+msgstr "Setze unten einen Haken, um die Bewegung einer Achse umzukehren."
+
+#: octoprint_swapxyz/templates/swapxyz_settings.jinja2:24
+msgid ""
+"Note that this applies to the axis sent to the printer, which changes "
+"when swapping is enabled."
+msgstr ""
+"Das gilt für die Achse, die an den Drucker gesendet wird — und die ändert"
+" sich, wenn das Tauschen aktiviert ist."
+
+#: octoprint_swapxyz/templates/swapxyz_settings.jinja2:25
+msgid ""
+"For example, if swapping is enabled and you reverse X movements, then "
+"your printer's X axis will move the opposite direction from the Y axis "
+"button you click in OctoPrint."
+msgstr ""
+"Beispiel: Ist das Tauschen aktiviert und du kehrst X-Bewegungen um, dann "
+"bewegt sich die X-Achse deines Druckers entgegengesetzt zur Y-Achsen-"
+"Schaltfläche, die du in OctoPrint klickst."
+
+#: octoprint_swapxyz/templates/swapxyz_settings.jinja2:32
+#, python-format
+msgid "Reverse %(axis)s jog movements"
+msgstr "%(axis)s-Jog-Bewegungen umkehren"
+
+#: octoprint_swapxyz/templates/swapxyz_settings.jinja2:36
+msgid ""
+"The Z axis is never swapped, so reversing it always affects the Z button "
+"you click in OctoPrint."
+msgstr ""
+"Die Z-Achse wird nie getauscht, eine Umkehr wirkt deshalb immer auf die "
+"Z-Schaltfläche, die du in OctoPrint klickst."
+

@@ -14,6 +14,16 @@ class FakeSettings:
         return bool(node)
 
 
+class FakePrinter:
+    """Records what reaches the printer's jog, like a connection would receive it."""
+
+    def __init__(self):
+        self.calls = []
+
+    def jog(self, axes, relative=True, speed=None, tags=None, *args, **kwargs):
+        self.calls.append((axes, relative, speed, tags))
+
+
 def make_plugin(swap=True, reverse=None):
     plugin = SwapXYZPlugin.__new__(SwapXYZPlugin)
     plugin._settings = FakeSettings(
@@ -22,66 +32,84 @@ def make_plugin(swap=True, reverse=None):
             "reverse": {"X": False, "Y": False, "Z": False, **(reverse or {})},
         }
     )
+    plugin._printer = FakePrinter()
     return plugin
 
 
-JOG_TAGS = {"trigger:printer.jog", "source:api"}
-
-
-def jog(plugin, cmd, tags=JOG_TAGS):
-    return plugin.rewrite_jog(None, "queuing", cmd, None, cmd.split()[0], tags=tags)
-
-
 @pytest.mark.parametrize(
-    ("swap", "reverse", "command", "expected"),
+    ("swap", "reverse", "axes", "expected"),
     [
-        (True, None, "G1 X10", "G1 Y10"),
-        (True, None, "G1 Y10", "G1 X10"),
-        (False, None, "G1 X10", "G1 X10"),
-        (False, None, "G1 Y10", "G1 Y10"),
-        # The reverse option follows the axis sent to the printer, not the
-        # axis of the button that was pressed.
-        (True, {"Y": True}, "G1 X10", "G1 Y-10"),
-        (True, {"Y": True}, "G1 X-10", "G1 Y10"),
-        (True, {"X": True}, "G1 Y10", "G1 X-10"),
-        (False, {"Y": True}, "G1 Y10", "G1 Y-10"),
-        (False, {"Y": True}, "G1 Y-10", "G1 Y10"),
-        (True, {"Z": True}, "G1 Z10", "G1 Z-10"),
-        (False, {"Z": True}, "G1 Z-10", "G1 Z10"),
-        (True, {"Z": True}, "G1 Z10 F600", "G1 Z-10 F600"),
+        (True, None, {"x": 10}, {"y": 10}),
+        (True, None, {"y": 10}, {"x": 10}),
+        (False, None, {"x": 10}, {"x": 10}),
+        (False, None, {"y": 10}, {"y": 10}),
+        # The reverse option follows the axis that moves, not the button that was pressed.
+        (True, {"Y": True}, {"x": 10}, {"y": -10}),
+        (True, {"Y": True}, {"x": -10}, {"y": 10}),
+        (True, {"X": True}, {"y": 10}, {"x": -10}),
+        (False, {"Y": True}, {"y": 10}, {"y": -10}),
+        (False, {"Y": True}, {"y": -10}, {"y": 10}),
+        (True, {"Z": True}, {"z": 10}, {"z": -10}),
+        (False, {"Z": True}, {"z": -10}, {"z": 10}),
+        # Several axes in one jog are each mapped.
+        (True, {"X": True}, {"x": 5, "y": 3}, {"y": 5, "x": -3}),
     ],
 )
-def test_rewrite_jog(swap, reverse, command, expected):
-    plugin = make_plugin(swap=swap, reverse=reverse)
-    assert jog(plugin, command) == (expected,)
+def test_transform_jog(swap, reverse, axes, expected):
+    assert make_plugin(swap=swap, reverse=reverse).transform_jog(axes) == expected
 
 
 def test_z_is_never_swapped():
-    plugin = make_plugin(swap=True)
-    assert jog(plugin, "G1 Z5") == ("G1 Z5",)
+    assert make_plugin(swap=True).transform_jog({"z": 5}) == {"z": 5}
 
 
 def test_reverse_of_original_axis_is_ignored_while_swapping():
     plugin = make_plugin(swap=True, reverse={"X": True})
-    assert jog(plugin, "G1 X10") == ("G1 Y10",)
+    assert plugin.transform_jog({"x": 10}) == {"y": 10}
 
 
-def test_non_jog_commands_are_ignored():
-    plugin = make_plugin(swap=True)
-    assert jog(plugin, "G1 X10", tags={"trigger:printer.commands"}) is None
-
-
-def test_missing_tags_are_ignored():
-    plugin = make_plugin(swap=True)
-    assert jog(plugin, "G1 X10", tags=None) is None
-
-
-def test_reverse_axis_without_configuration_keeps_command():
-    plugin = make_plugin(swap=True)
-    assert plugin.reverse_axis("G1 Y10", "Y") == "G1 Y10"
-
-
-def test_reverse_axis_flips_both_directions():
+def test_absolute_targets_are_swapped_but_not_negated():
     plugin = make_plugin(swap=True, reverse={"Y": True})
-    assert plugin.reverse_axis("G1 Y10", "Y") == "G1 Y-10"
-    assert plugin.reverse_axis("G1 Y-10", "Y") == "G1 Y10"
+    assert plugin.transform_jog({"x": 100}, relative=False) == {"y": 100}
+
+
+def test_wrapped_jog_passes_the_transformed_axes_on():
+    plugin = make_plugin(swap=True, reverse={"Y": True})
+    printer = plugin._printer
+    plugin.wrap_printer_jog()
+    printer.jog({"x": 10}, relative=True, speed=3000, tags={"source:api"})
+    assert printer.calls == [({"y": -10}, True, 3000, {"source:api"})]
+
+
+def test_wrapped_jog_reads_relative_from_positional_arguments():
+    plugin = make_plugin(swap=True, reverse={"Y": True})
+    printer = plugin._printer
+    plugin.wrap_printer_jog()
+    printer.jog({"x": 50}, False)
+    assert printer.calls == [({"y": 50}, False, None, None)]
+
+
+def test_settings_apply_to_the_next_jog_without_rewrapping():
+    plugin = make_plugin(swap=False)
+    printer = plugin._printer
+    plugin.wrap_printer_jog()
+    plugin._settings.values["swap"] = True
+    printer.jog({"x": 1})
+    assert printer.calls[-1][0] == {"y": 1}
+
+
+def test_the_printer_is_wrapped_only_once():
+    plugin = make_plugin(swap=True)
+    printer = plugin._printer
+    plugin.wrap_printer_jog()
+    plugin.wrap_printer_jog()
+    printer.jog({"x": 1})
+    assert printer.calls == [({"y": 1}, True, None, None)]
+
+
+def test_non_dict_arguments_are_passed_through():
+    plugin = make_plugin(swap=True)
+    printer = plugin._printer
+    plugin.wrap_printer_jog()
+    printer.jog("x", 10)
+    assert printer.calls == [("x", 10, None, None)]

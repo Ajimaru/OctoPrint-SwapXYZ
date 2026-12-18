@@ -13,3 +13,7 @@
 ## How was it tested?
 
 <!-- OctoPrint version, your setup (printer, connection, OS), and what you checked. -->
+
+## Checklist
+
+- [ ] New UI strings translated (de)
