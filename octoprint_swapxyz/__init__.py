@@ -35,7 +35,8 @@ class SwapXYZPlugin(
                 repo="OctoPrint-SwapXYZ",
                 current=self._plugin_version,
                 # Pre-releases are offered only on the pre-release channel; its key must
-                # differ from the stable branch, or OctoPrint treats the channel as stable.
+                # differ from the stable branch, or OctoPrint treats the channel as
+                # stable.
                 stable_branch=dict(name="Stable", branch="main", commitish=["main"]),
                 prerelease_branches=[
                     dict(
@@ -45,7 +46,7 @@ class SwapXYZPlugin(
                     )
                 ],
                 # update method: pip
-                pip="https://github.com/Ajimaru/OctoPrint-SwapXYZ/archive/{target_version}.zip",
+                pip="https://github.com/Ajimaru/OctoPrint-SwapXYZ/archive/{target_version}.zip",  # noqa: E501
             )
         )
 
@@ -140,5 +141,7 @@ def __plugin_load__():
 
     global __plugin_hooks__
     __plugin_hooks__ = {
-        "octoprint.plugin.softwareupdate.check_config": __plugin_implementation__.get_update_information,
+        "octoprint.plugin.softwareupdate.check_config": (
+            __plugin_implementation__.get_update_information
+        ),
     }
