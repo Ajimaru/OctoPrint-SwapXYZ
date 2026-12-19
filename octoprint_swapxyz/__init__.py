@@ -1,3 +1,5 @@
+"""OctoPrint-SwapXYZ: swap the X and Y axes and reverse any axis for manual jogs."""
+
 import logging
 
 import octoprint.plugin
@@ -14,17 +16,22 @@ class SwapXYZPlugin(
     octoprint.plugin.AssetPlugin,
     octoprint.plugin.TemplatePlugin,
 ):
+    """Plugin that swaps X/Y and reverses axes for every jog sent through OctoPrint."""
+
     config_version_key = "0.3.0"
 
     other = {"x": "y", "y": "x"}
 
     def on_plugin_enabled(self):
+        """Called when the plugin is enabled; nothing to do."""
         pass
 
     def on_plugin_disabled(self):
+        """Called when the plugin is disabled; nothing to do."""
         pass
 
     def get_update_information(self):
+        """Provide the softwareupdate check configuration for this plugin."""
         return dict(
             swapxyz=dict(
                 displayName="SwapXYZ",
@@ -51,6 +58,7 @@ class SwapXYZPlugin(
         )
 
     def get_settings_defaults(self):
+        """Return the default settings: swap X/Y on, no axis reversed."""
         return dict(
             reverse=dict(
                 X=False,
@@ -61,16 +69,19 @@ class SwapXYZPlugin(
         )
 
     def get_template_configs(self):
+        """Register the settings template with standard bindings."""
         return [
             dict(type="settings", custom_bindings=False),
         ]
 
     def is_template_autoescaped(self):
+        """Enable autoescaping for the plugin's templates."""
         # Our template only renders translated text and static markup, so
         # autoescaping is safe. Required as of OctoPrint 2.1.0.
         return True
 
     def on_startup(self, host, port):
+        """Wrap the printer's jog method once OctoPrint starts."""
         self.wrap_printer_jog()
 
     def wrap_printer_jog(self):
