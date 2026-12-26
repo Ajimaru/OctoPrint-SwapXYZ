@@ -71,8 +71,12 @@ class SwapXYZPlugin(
     def get_template_configs(self):
         """Register the settings template with standard bindings."""
         return [
-            dict(type="settings", custom_bindings=False),
+            dict(type="settings", name="Swap-XYZ", custom_bindings=False),
         ]
+
+    def get_template_vars(self):
+        """Expose the plugin version to the settings header."""
+        return {"version": self._plugin_version}
 
     def is_template_autoescaped(self):
         """Enable autoescaping for the plugin's templates."""

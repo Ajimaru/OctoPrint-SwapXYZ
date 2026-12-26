@@ -1,14 +1,15 @@
+<h2 style="font-size: 26px">
+    <img src="{{ url_for('plugin.swapxyz.static', filename='img/swapxyz.svg') }}"
+         alt=""
+         style="width: auto;
+                height: 32px;
+                vertical-align: calc(0.36em - 16px)">
+    Swap-XYZ
+    <small style="font-size: 12px">{{ _("Version") }}: {{ plugin_swapxyz_version }}</small>
+</h2>
+<hr>
 <form class="form-horizontal">
     <div class="control-group">
-        <h2>
-            <img src="{{ url_for('plugin.swapxyz.static', filename='img/swapxyz.svg') }}"
-                 alt=""
-                 width="24"
-                 height="24">
-            SwapXYZ
-        </h2>
-        <hr>
-
         <h3>{{ _("Swap") }}</h3>
         <p>{{ _("Uncheck the box below to disable this plugin's core functionality.") }}</p>
         <div class="controls">

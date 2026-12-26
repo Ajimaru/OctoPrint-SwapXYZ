@@ -58,7 +58,7 @@ def test_template_renders(template):
     app = make_app(plugin)
     with app.test_request_context():
         html = flask.render_template(template)
-    assert "SwapXYZ" in html
+    assert "Swap-XYZ" in html
 
 
 def test_settings_icon_url_points_at_an_existing_file():
