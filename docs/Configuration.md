@@ -2,10 +2,10 @@
 
 # Configuration
 
-The settings are under **OctoPrint Settings → SwapXYZ** and apply to the next jog command
+The settings are under **OctoPrint Settings → Swap-XYZ** and apply to the next jog command
 after you save.
 
-<img src="../assets/img/settings.png" width="640" alt="SwapXYZ settings">
+<img src="../assets/img/settings.png" width="640" alt="Swap-XYZ settings">
 
 ## Settings
 
