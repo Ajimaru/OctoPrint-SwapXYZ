@@ -1,6 +1,6 @@
 # Development Guide
 
-How SwapXYZ is built and how to work on it. Function-level documentation generated from
+How Swap-XYZ is built and how to work on it. Function-level documentation generated from
 the docstrings is on the [Code Reference][code-reference] page.
 
 ## Setup
@@ -52,7 +52,7 @@ CI runs the tests on OctoPrint 1.x and 2.x with every supported Python version (
 ```mermaid
 sequenceDiagram
     participant UI as Control tab / API
-    participant P as SwapXYZ (wrapped printer.jog)
+    participant P as Swap-XYZ (wrapped printer.jog)
     participant OP as OctoPrint printer
     participant C as Connection (serial, Moonraker, Bambu, ...)
     UI->>P: jog {y: 10}

@@ -1,38 +1,84 @@
+{# help(text): "?" icon with a help bubble, see static/js/settings_help.js. #}
+{% macro help(text) -%}
+    &nbsp;<span class="swapxyz_help"
+                tabindex="0"
+                role="note">?<span class="swapxyz_help_text">{{ text }}</span></span>
+{%- endmacro %}
+<h2 style="font-size: 26px">
+    <img src="{{ url_for('plugin.swapxyz.static', filename='img/swapxyz.svg') }}"
+         alt=""
+         style="width: auto;
+                height: 32px;
+                vertical-align: calc(0.36em - 16px)">
+    Swap-XYZ
+    <small style="font-size: 12px">{{ _("Version") }}: {{ plugin_swapxyz_version }}</small>
+</h2>
+<hr>
 <form class="form-horizontal">
-    <div class="control-group">
-        <h2>
-            <img src="{{ url_for('plugin.swapxyz.static', filename='img/swapxyz.svg') }}"
-                 alt=""
-                 width="24"
-                 height="24">
-            SwapXYZ
-        </h2>
-        <hr>
+    <ul class="nav nav-tabs" id="swapxyz_settings_tabs">
+        <li class="active">
+            <a href="#swapxyz_settings_tab_settings"
+               data-toggle="tab">{{ _("Settings") }}</a>
+        </li>
+        <li>
+            <a href="#swapxyz_settings_tab_info" data-toggle="tab">{{ _("Info") }}</a>
+        </li>
+    </ul>
+    <div class="tab-content">
+        <div class="tab-pane active" id="swapxyz_settings_tab_settings">
+            <div class="control-group">
+                <h5 class="swapxyz_section">{{ _("Swap") }}</h5>
+                <div class="controls">
+                    <label class="checkbox">
+                        <input type="checkbox"
+                               data-bind="checked: settings.plugins.swapxyz.swap">
+                        {{ _("Swap X and Y movements") }}{{ help(_("The X buttons in OctoPrint move the Y axis and the other way round. Only jogging is changed, prints are not.")) }}
+                    </label>
+                </div>
 
-        <h3>{{ _("Swap") }}</h3>
-        <p>{{ _("Uncheck the box below to disable this plugin's core functionality.") }}</p>
-        <div class="controls">
-            <label class="checkbox">
-                <input type="checkbox" data-bind="checked: settings.plugins.swapxyz.swap">
-                {{ _("Swap X and Y movements") }}
-            </label>
+                <h5 class="swapxyz_section">{{ _("Reverse") }}</h5>
+                <p>{{ _("Check the boxes below to reverse movement of an axis.") }}</p>
+                <div class="alert alert-warning">
+                    <strong>{{ _("Note that this applies to the axis sent to the printer, which changes when swapping is enabled.") }}</strong>
+                    {{ _("For example, if swapping is enabled and you reverse X movements, then your printer's X axis will move the opposite direction from the Y axis button you click in OctoPrint.") }}
+                </div>
+                <div class="controls">
+                    {% for axis in ["X", "Y", "Z"] %}
+                        <label class="checkbox">
+                            <input type="checkbox"
+                                   data-bind="checked: settings.plugins.swapxyz.reverse.{{ axis }}">
+                            {{ _("Reverse %(axis)s jog movements", axis=axis) }}
+                            {%- if axis == "Z" %}{{ help(_("The Z axis is never swapped, so reversing it always affects the Z button you click in OctoPrint.")) }}{% endif %}
+                        </label>
+                    {% endfor %}
+                </div>
+            </div>
         </div>
-
-        <h3>{{ _("Reverse") }}</h3>
-        <p>{{ _("Check the boxes below to reverse movement of an axis.") }}</p>
-        <div class="alert alert-warning">
-            <strong>{{ _("Note that this applies to the axis sent to the printer, which changes when swapping is enabled.") }}</strong>
-            {{ _("For example, if swapping is enabled and you reverse X movements, then your printer's X axis will move the opposite direction from the Y axis button you click in OctoPrint.") }}
+        <div class="tab-pane" id="swapxyz_settings_tab_info">
+            <h5 class="swapxyz_section">{{ _("Documentation") }}</h5>
+            <ul>
+                <li>
+                    <a href="https://github.com/Ajimaru/OctoPrint-SwapXYZ/wiki/Configuration"
+                       target="_blank"
+                       rel="noopener noreferrer">{{ _("Configuration") }}</a>:
+                    {{ _("what each setting does") }}
+                </li>
+                <li>
+                    <a href="https://github.com/Ajimaru/OctoPrint-SwapXYZ/wiki/User-Guide"
+                       target="_blank"
+                       rel="noopener noreferrer">{{ _("User Guide") }}</a>:
+                    {{ _("how to use the plugin") }}
+                </li>
+            </ul>
+            <h5 class="swapxyz_section">{{ _("About this fork") }}</h5>
+            <p>{{ _("This plugin builds on the work of its original maintainers:") }}</p>
+            <ul>
+                <li>
+                    {{ _("Forked from") }}: <a href="https://gitlab.com/wolframmfg/octoprint-swapxy"
+                                               target="_blank"
+                                               rel="noopener noreferrer">SwapXY</a> – <strong>Wolfram Manufacturing, Andy Castille</strong>
+                </li>
+            </ul>
         </div>
-        <div class="controls">
-            {% for axis in ["X", "Y", "Z"] %}
-                <label class="checkbox">
-                    <input type="checkbox"
-                           data-bind="checked: settings.plugins.swapxyz.reverse.{{ axis }}">
-                    {{ _("Reverse %(axis)s jog movements", axis=axis) }}
-                </label>
-            {% endfor %}
-        </div>
-        <p><small>{{ _("The Z axis is never swapped, so reversing it always affects the Z button you click in OctoPrint.") }}</small></p>
     </div>
 </form>

@@ -18,7 +18,7 @@
 
 <!-- markdownlint-disable MD033 -->
 <p align="center">
-  <img src="assets/img/settings.png" width="640" alt="SwapXYZ settings">
+  <img src="assets/img/settings.png" width="640" alt="Swap-XYZ settings">
   <br>
   <em>Settings – swap X and Y, reverse X, Y or Z</em>
 </p>

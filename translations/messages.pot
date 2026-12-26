@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OctoPrint-SwapXYZ 0.4.2\n"
 "Report-Msgid-Bugs-To: i18n@octoprint.org\n"
-"POT-Creation-Date: 2026-12-05 08:48+0100\n"
+"POT-Creation-Date: 2026-12-26 15:27+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,47 +18,93 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: octoprint_swapxyz/templates/swapxyz_settings.jinja2:12
-msgid "Swap"
-msgstr ""
-
-#: octoprint_swapxyz/templates/swapxyz_settings.jinja2:13
-msgid "Uncheck the box below to disable this plugin's core functionality."
-msgstr ""
-
-#: octoprint_swapxyz/templates/swapxyz_settings.jinja2:17
-msgid "Swap X and Y movements"
+#: octoprint_swapxyz/templates/swapxyz_settings.jinja2:14
+msgid "Version"
 msgstr ""
 
 #: octoprint_swapxyz/templates/swapxyz_settings.jinja2:21
-msgid "Reverse"
-msgstr ""
-
-#: octoprint_swapxyz/templates/swapxyz_settings.jinja2:22
-msgid "Check the boxes below to reverse movement of an axis."
+msgid "Settings"
 msgstr ""
 
 #: octoprint_swapxyz/templates/swapxyz_settings.jinja2:24
+msgid "Info"
+msgstr ""
+
+#: octoprint_swapxyz/templates/swapxyz_settings.jinja2:30
+msgid "Swap"
+msgstr ""
+
+#: octoprint_swapxyz/templates/swapxyz_settings.jinja2:35
+msgid "Swap X and Y movements"
+msgstr ""
+
+#: octoprint_swapxyz/templates/swapxyz_settings.jinja2:35
+msgid ""
+"The X buttons in OctoPrint move the Y axis and the other way round. Only "
+"jogging is changed, prints are not."
+msgstr ""
+
+#: octoprint_swapxyz/templates/swapxyz_settings.jinja2:39
+msgid "Reverse"
+msgstr ""
+
+#: octoprint_swapxyz/templates/swapxyz_settings.jinja2:40
+msgid "Check the boxes below to reverse movement of an axis."
+msgstr ""
+
+#: octoprint_swapxyz/templates/swapxyz_settings.jinja2:42
 msgid ""
 "Note that this applies to the axis sent to the printer, which changes "
 "when swapping is enabled."
 msgstr ""
 
-#: octoprint_swapxyz/templates/swapxyz_settings.jinja2:25
+#: octoprint_swapxyz/templates/swapxyz_settings.jinja2:43
 msgid ""
 "For example, if swapping is enabled and you reverse X movements, then "
 "your printer's X axis will move the opposite direction from the Y axis "
 "button you click in OctoPrint."
 msgstr ""
 
-#: octoprint_swapxyz/templates/swapxyz_settings.jinja2:32
+#: octoprint_swapxyz/templates/swapxyz_settings.jinja2:50
 #, python-format
 msgid "Reverse %(axis)s jog movements"
 msgstr ""
 
-#: octoprint_swapxyz/templates/swapxyz_settings.jinja2:36
+#: octoprint_swapxyz/templates/swapxyz_settings.jinja2:51
 msgid ""
 "The Z axis is never swapped, so reversing it always affects the Z button "
 "you click in OctoPrint."
+msgstr ""
+
+#: octoprint_swapxyz/templates/swapxyz_settings.jinja2:58
+msgid "Documentation"
+msgstr ""
+
+#: octoprint_swapxyz/templates/swapxyz_settings.jinja2:63
+msgid "Configuration"
+msgstr ""
+
+#: octoprint_swapxyz/templates/swapxyz_settings.jinja2:64
+msgid "what each setting does"
+msgstr ""
+
+#: octoprint_swapxyz/templates/swapxyz_settings.jinja2:69
+msgid "User Guide"
+msgstr ""
+
+#: octoprint_swapxyz/templates/swapxyz_settings.jinja2:70
+msgid "how to use the plugin"
+msgstr ""
+
+#: octoprint_swapxyz/templates/swapxyz_settings.jinja2:73
+msgid "About this fork"
+msgstr ""
+
+#: octoprint_swapxyz/templates/swapxyz_settings.jinja2:74
+msgid "This plugin builds on the work of its original maintainers:"
+msgstr ""
+
+#: octoprint_swapxyz/templates/swapxyz_settings.jinja2:77
+msgid "Forked from"
 msgstr ""
 

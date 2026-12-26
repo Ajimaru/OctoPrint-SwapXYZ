@@ -1,6 +1,6 @@
 # User Guide
 
-SwapXYZ changes the jog moves OctoPrint sends to the printer, from the buttons on the
+Swap-XYZ changes the jog moves OctoPrint sends to the printer, from the buttons on the
 **Control** tab as well as from the API: it can swap the X and Y axes and reverse the
 direction of X, Y or Z. Nothing else is touched; G-code from files, the terminal and other
 plugins goes to the printer unchanged. Settings are described on the
@@ -12,7 +12,7 @@ The interface follows OctoPrint's language setting; English and German are inclu
 
 ```mermaid
 flowchart LR
-    jog["Jog<br/>Control tab, API, other plugins"] --> wrap["SwapXYZ<br/>wraps OctoPrint's jog"]
+    jog["Jog<br/>Control tab, API, other plugins"] --> wrap["Swap-XYZ<br/>wraps OctoPrint's jog"]
     wrap --> swap{"Swap on?"}
     swap -- "yes" --> sw["y becomes x<br/>{x: 10}"]
     swap -- "no" --> rev
@@ -23,7 +23,7 @@ flowchart LR
     other["Print files, terminal,<br/>other G-code"] --> conn
 ```
 
-1. SwapXYZ wraps OctoPrint's jog command when OctoPrint starts, before any connection gets it.
+1. Swap-XYZ wraps OctoPrint's jog command when OctoPrint starts, before any connection gets it.
 2. If swapping is on, X becomes Y and Y becomes X.
 3. If the resulting axis is set to be reversed, the sign of its distance is flipped. Absolute
    jogs (a target position, API only) are swapped but keep their sign.

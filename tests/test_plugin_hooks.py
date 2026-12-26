@@ -43,7 +43,7 @@ def test_settings_template_uses_default_bindings():
     plugin = make_plugin()
 
     assert plugin.get_template_configs() == [
-        {"type": "settings", "custom_bindings": False}
+        {"type": "settings", "name": "Swap-XYZ", "custom_bindings": False}
     ]
     assert plugin.is_template_autoescaped() is True
 
