@@ -6,10 +6,10 @@ import octoprint.plugin
 from octoprint.util.version import get_octoprint_version_string, is_octoprint_compatible
 
 
-# AssetPlugin is needed even though the plugin ships no JS/CSS: OctoPrint only
-# registers the static route (endpoint "plugin.swapxyz.static") for plugins
-# implementing it. Without it the settings icon's url_for() raised a BuildError
-# and the whole settings pane was replaced by an error (0.4.1).
+# AssetPlugin does more than register the JS/CSS: OctoPrint only registers the
+# static route (endpoint "plugin.swapxyz.static") for plugins implementing it.
+# Without it the settings icon's url_for() raised a BuildError and the whole
+# settings pane was replaced by an error (0.4.1).
 class SwapXYZPlugin(
     octoprint.plugin.StartupPlugin,
     octoprint.plugin.SettingsPlugin,
@@ -67,6 +67,10 @@ class SwapXYZPlugin(
             ),
             swap=True,
         )
+
+    def get_assets(self):
+        """Return the script and styles of the settings' help icons."""
+        return dict(js=["js/settings_help.js"], css=["css/settings_help.css"])
 
     def get_template_configs(self):
         """Register the settings template with standard bindings."""
