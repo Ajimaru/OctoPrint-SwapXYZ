@@ -151,6 +151,8 @@ def __plugin_check__():
     return False
 
 
+# OctoPrint only reads the package metadata's "Author", which pyproject.toml does not set.
+__plugin_author__ = "Ajimaru, work based on Andy Castille"
 __plugin_pythoncompat__ = ">=3.9,<3.16"
 
 

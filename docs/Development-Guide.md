@@ -11,7 +11,7 @@ cd OctoPrint-SwapXYZ
 python -m venv .venv && source .venv/bin/activate
 python -m pip install "OctoPrint>=1.11"
 python -m pip install -r requirements-dev.txt
-python -m pip install --no-build-isolation -e .   # setup.py needs OctoPrint's setuptools
+python -m pip install -e .
 pre-commit install
 
 python -m pytest
@@ -97,9 +97,9 @@ English and German are included; the interface follows OctoPrint's language sett
 
 ## Releases
 
-The version lives in `setup.py`. Pushing a tag that matches it runs `release.yaml`, which
-builds wheel, sdist and the plugin zip and creates a draft release; publish it by hand. Tags
-with `a`, `b`, `rc` or `dev` become pre-releases.
+The version lives only in `pyproject.toml`. Pushing a tag that matches it runs `release.yaml`,
+which builds wheel, sdist and the plugin zip and creates a draft release; publish it by hand.
+Tags with `a`, `b`, `rc` or `dev` become pre-releases.
 
 ## Documentation and wiki sync
 
