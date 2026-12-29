@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "SwapXYZ"
+version = "0.5.0"
+description = "Swap the X and Y axes used by the jog controls, and/or reverse the X, Y or Z axis"
+authors = [
+    {name = "Ajimaru", email = "Ajimaru@users.noreply.github.com"}
+]
+readme = {file = "README.md", content-type = "text/markdown"}
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+
+# The Python versions OctoPrint 1.11 and 2.x run on
+requires-python = ">=3.9,<3.16"
+
+# No "License ::" entry: setuptools rejects one next to the SPDX expression above.
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Plugins",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Manufacturing",
+    "Intended Audience :: Science/Research",
+    "Natural Language :: English",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Scientific/Engineering",
+]
+
+# Any additional requirements besides OctoPrint should be listed here.
+# Never list OctoPrint itself: pip could then change the host's OctoPrint. The
+# minimum version is checked by __plugin_check__ instead.
+dependencies = []
+
+[project.entry-points."octoprint.plugin"]
+swapxyz = "octoprint_swapxyz"
+
+[project.urls]
+Homepage = "https://github.com/Ajimaru/OctoPrint-SwapXYZ"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = [
+    "octoprint_swapxyz",
+    "octoprint_swapxyz.*",
+]
