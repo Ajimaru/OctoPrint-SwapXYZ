@@ -30,7 +30,7 @@
 - 🔀 **Swap X and Y** – the X jog buttons drive Y and the other way round
 - ↕️ **Reverse any axis** – flip X, Y or Z, e.g. for printers whose bed moves on Z
 - 🎯 **Jog buttons only** – print files, terminal and other plugins are never changed
-- 🧩 **No setup** – two checkboxes, effective on the next jog after saving
+- 🧩 **No setup** – four checkboxes, effective on the next jog after saving
 
 ## Compatibility
 
